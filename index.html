@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday My Love | Aarav ❤️ Anjali</title>
+  <!-- Google Fonts + Font Awesome + AOS + confetti -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fef9e7;
+      color: #3e2c1f;
+      overflow-x: hidden;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar { width: 12px; }
+    ::-webkit-scrollbar-track { background: #fbe9e7; }
+    ::-webkit-scrollbar-thumb { background: #c62828; border-radius: 10px; border: 2px solid #ffd700; }
+    ::-webkit-scrollbar-thumb:hover { background: #b71c1c; }
+
+    /* floating elements */
+    .floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .floating-bg i {
+      position: absolute;
+      color: rgba(198, 40, 40, 0.2);
+      font-size: 2rem;
+      animation: floatUp 18s infinite linear;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.6; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+
+    .main-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    section {
+      padding: 5rem 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at 30% 30%, rgba(255,215,0,0.3) 0%, #fff1e0 80%);
+      border-bottom: 6px solid #ffaa7a;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 6rem;
+      font-family: 'Great Vibes', cursive;
+      color: #b22222;
+      text-shadow: 6px 6px 0 #ffd966, 0 0 30px #ff8c42;
+      animation: pulseGlow 3s infinite;
+    }
+    @keyframes pulseGlow {
+      0% { text-shadow: 6px 6px 0 #ffd966, 0 0 30px #ff6347; }
+      50% { text-shadow: 8px 8px 0 #ffaa00, 0 0 60px #ff4500; }
+      100% { text-shadow: 6px 6px 0 #ffd966, 0 0 30px #ff6347; }
+    }
+
+    .hero .sub {
+      font-size: 3rem;
+      font-family: 'Great Vibes', cursive;
+      color: #8b4513;
+      margin-top: -20px;
+    }
+
+    .countdown-badge {
+      background: linear-gradient(145deg, #b22222, #daa520);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2rem 0;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+      border: 3px solid #fff0b5;
+      transform: rotate(-1deg);
+    }
+
+    /* 3D rotating cube (more photo oriented) */
+    .cube-wrapper {
+      width: 220px;
+      height: 220px;
+      margin: 3rem auto;
+      perspective: 1200px;
+    }
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spin3d 20s infinite linear;
+    }
+    .cube-face {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background-size: cover !important;
+      background-position: center;
+      border: 4px solid gold;
+      box-shadow: inset 0 0 50px rgba(255,215,0,0.6);
+    }
+    .front  { transform: rotateY(0deg) translateZ(110px); background: url('https://images.unsplash.com/photo-1603741991706-b5d39b28b84a?w=400&h=400&fit=crop'); }  /* Indian wedding */
+    .back   { transform: rotateY(180deg) translateZ(110px); background: url('https://images.unsplash.com/photo-1583936417854-7d9887b5b2d2?w=400&h=400&fit=crop'); }  /* couple */
+    .right  { transform: rotateY(90deg) translateZ(110px); background: url('https://images.unsplash.com/photo-1595965441401-2a3b1e2a2d2e?w=400&h=400&fit=crop'); }  /* hindu bride */
+    .left   { transform: rotateY(-90deg) translateZ(110px); background: url('https://images.unsplash.com/photo-1594007582122-7c3c2d2b3b9a?w=400&h=400&fit=crop'); }  /* couple love */
+    .top    { transform: rotateX(90deg) translateZ(110px); background: url('https://images.unsplash.com/photo-1522673607200-164d1b3ce5cc?w=400&h=400&fit=crop'); }  /* wedding hands */
+    .bottom { transform: rotateX(-90deg) translateZ(110px); background: url('https://images.unsplash.com/photo-1531845116688-6a5608e2854f?w=400&h=400&fit=crop'); } /* indian family */
+    @keyframes spin3d {
+      0% { transform: rotateX(0) rotateY(0); }
+      100% { transform: rotateX(360deg) rotateY(720deg); }
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 4rem;
+      font-family: 'Great Vibes', cursive;
+      color: #b22222;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .section-title span {
+      color: #daa520;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 200px;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, #b22222, #daa520, #b22222, transparent);
+      margin: 1rem auto;
+    }
+
+    /* photo cards with 3D hover */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+      margin: 4rem 0;
+    }
+    .photo-card {
+      perspective: 1500px;
+      height: 340px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      border-radius: 25px;
+      box-shadow: 0 30px 35px -10px rgba(0,0,0,0.4);
+    }
+    .photo-card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 25px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .card-front {
+      color: white;
+      text-shadow: 2px 2px 8px black;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .card-back {
+      background: #b22222;
+      color: #ffd700;
+      transform: rotateY(180deg);
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    /* timeline */
+    .timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      background: linear-gradient(#b22222, #daa520, #b22222);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 10px;
+    }
+    .timeline-item {
+      padding: 20px 40px;
+      position: relative;
+      width: 50%;
+      opacity: 0; /* AOS */
+    }
+    .timeline-item.left {
+      left: 0;
+      text-align: right;
+    }
+    .timeline-item.right {
+      left: 50%;
+      text-align: left;
+    }
+    .timeline-content {
+      background: rgba(255,248,220,0.9);
+      padding: 20px;
+      border-radius: 30px;
+      border: 3px solid #ffaa7a;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      backdrop-filter: blur(5px);
+    }
+    .timeline-content:hover {
+      transform: scale(1.05) translateY(-5px);
+      background: #fff0e0;
+    }
+    .timeline-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid gold;
+      margin-bottom: 10px;
+    }
+
+    /* letter section */
+    .letter-box {
+      background: #fff9f0 url('https://www.transparenttextures.com/patterns/rice-paper.png');
+      border: 12px double #b8860b;
+      border-radius: 70px 20px 70px 20px;
+      padding: 3rem;
+      font-size: 1.3rem;
+      line-height: 2.2;
+      box-shadow: 0 40px 50px rgba(0,0,0,0.2);
+      margin: 3rem 0;
+    }
+
+    /* blessings */
+    .blessings {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      margin: 3rem 0;
+    }
+    .blessing-item {
+      background: #b22222;
+      color: gold;
+      padding: 2rem;
+      border-radius: 50% 50% 30% 30%;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 20px 25px rgba(0,0,0,0.3);
+      transition: 0.4s;
+    }
+    .blessing-item:hover {
+      transform: scale(1.1) rotate(3deg);
+      background: gold;
+      color: #b22222;
+    }
+
+    /* footer */
+    footer {
+      background: #2c1a0f;
+      color: #ffdab9;
+      text-align: center;
+      padding: 3rem;
+      border-top: 10px solid #b8860b;
+      font-size: 1.5rem;
+    }
+
+    .celebrate-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #b22222;
+      color: gold;
+      border: none;
+      border-radius: 60px;
+      padding: 18px 28px;
+      font-size: 1.6rem;
+      font-weight: bold;
+      box-shadow: 0 10px 30px #b22222;
+      cursor: pointer;
+      z-index: 100;
+      border: 3px solid gold;
+      animation: bounce 2s infinite;
+    }
+    .celebrate-btn:hover {
+      background: gold;
+      color: #b22222;
+    }
+    @keyframes bounce {
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-15px); }
+    }
+
+    @media (max-width: 800px) {
+      .hero h1 { font-size: 4rem; }
+      .timeline::after { left: 30px; }
+      .timeline-item { width: 100%; left: 0; padding-left: 70px; }
+      .timeline-item.right { left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-bg" id="floatingBg"></div>
+  <div class="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <h1 data-aos="zoom-in" data-aos-duration="1500">Happy Birthday</h1>
+      <div class="sub" data-aos="fade-up" data-aos-delay="200">My Queen, Anjali</div>
+      <div class="countdown-badge" data-aos="flip-left" data-aos-delay="400">
+        <i class="fas fa-birthday-cake"></i> 15 March 2025 <i class="fas fa-candle-holder"></i>
+      </div>
+      <!-- 3D rotating cube with couple photos -->
+      <div class="cube-wrapper" data-aos="fade-right" data-aos-delay="600">
+        <div class="cube">
+          <div class="cube-face front"></div>
+          <div class="cube-face back"></div>
+          <div class="cube-face right"></div>
+          <div class="cube-face left"></div>
+          <div class="cube-face top"></div>
+          <div class="cube-face bottom"></div>
+        </div>
+      </div>
+      <p style="font-size: 2rem; margin-top: 1rem;" data-aos="fade-up">From your loving husband, <strong style="color:#b22222;">Aarav</strong> <i class="fas fa-heart" style="color:#b22222;"></i></p>
+      <div style="margin-top: 2rem;">
+        <i class="fas fa-chevron-down fa-3x" style="color:#b22222; animation: bounce 2s infinite;"></i>
+      </div>
+    </section>
+
+    <!-- INTRO / COUPLE CARD -->
+    <section>
+      <div style="background: rgba(255,235,215,0.7); border-radius: 60px; padding: 3rem; backdrop-filter: blur(6px); box-shadow: 0 20px 40px rgba(0,0,0,0.2);" data-aos="fade-up">
+        <div style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center;">
+          <div style="flex: 1; min-width: 280px;">
+            <h2 style="font-size: 4rem; font-family: 'Great Vibes'; color:#b22222;">Anjali & Aarav</h2>
+            <p style="font-size: 1.4rem;"><i class="fas fa-heart" style="color:#b22222;"></i>  Married since 5 beautiful years  <i class="fas fa-heart" style="color:#b22222;"></i></p>
+            <p style="margin-top: 1.5rem;">Anjali, you are the ‘Goddess Lakshmi’ of my home, the ‘Sindoor’ in my mang, and the reason my world is colorful. Today, on your birthday, the whole universe feels like it's celebrating you.</p>
+          </div>
+          <div style="flex: 1; text-align: center;">
+            <img src="https://images.unsplash.com/photo-1583936417854-7d9887b5b2d2?w=600&h=500&fit=crop" alt="couple" style="width: 100%; max-width: 400px; border-radius: 40px; border: 8px solid gold; transform: rotate(2deg); box-shadow: 30px 30px 0 #b22222;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY: MORE COUPLE PHOTOS (3D flip) -->
+    <section>
+      <h2 class="section-title" data-aos="fade-down">Our <span>precious moments</span></h2>
+      <div class="photo-grid">
+        <div class="photo-card" data-aos="flip-left">
+          <div class="card-inner">
+            <div class="card-front" style="background-image: url('https://images.unsplash.com/photo-1596005561084-9e9f2a6b8b2a?w=400&h=400&fit=crop');">Sangeet</div>
+            <div class="card-back">Danced all night!</div>
+          </div>
+        </div>
+        <div class="photo-card" data-aos="flip-left" data-aos-delay="100">
+          <div class="card-inner">
+            <div class="card-front" style="background-image: url('https://images.unsplash.com/photo-1583936417854-7d9887b5b2d2?w=400&h=400&fit=crop');">Haldi</div>
+            <div class="card-back">You were glowing</div>
+          </div>
+        </div>
+        <div class="photo-card" data-aos="flip-left" data-aos-delay="200">
+          <div class="card-inner">
+            <div class="card-front" style="background-image: url('https://images.unsplash.com/photo-1522673607200-164d1b3ce5cc?w=400&h=400&fit=crop');">Wedding</div>
+            <div class="card-back">Seven vows</div>
+          </div>
+        </div>
+        <div class="photo-card" data-aos="flip-left" data-aos-delay="300">
+          <div class="card-inner">
+            <div class="card-front" style="background-image: url('https://images.unsplash.com/photo-1531845116688-6a5608e2854f?w=400&h=400&fit=crop');">First Karva Chauth</div>
+            <div class="card-back">I fasted for you</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIRTHDAY LETTER FROM HUSBAND -->
+    <section>
+      <h2 class="section-title">A <span>birthday letter</span> from your Aarav</h2>
+      <div class="letter-box" data-aos="flip-up">
+        <i class="fas fa-quote-left fa-3x" style="color:#b22222; opacity: 0.4;"></i>
+        <p style="font-size: 2rem; font-family: 'Great Vibes';">My dearest Anjali,</p>
+        <p>On this day, the Gods blessed the earth with you. And then they blessed me by making you my wife. You are not just my partner; you are my ‘shakti’, my peace, and the ‘sindoor’ that adorns my maang. Every moment with you is a celebration — from the morning chai to the evening aarti. Today, I pray to Lord Ganesha and Goddess Parvati to grant you endless happiness, health, and all the joys of the world. Thank you for choosing me, for loving me, and for making our house a home. Happy Birthday, my love. You are the best gift of my life.</p>
+        <p style="text-align: right;">Yours eternally,<br>Aarav <i class="fas fa-heart" style="color:#b22222;"></i></p>
+        <i class="fas fa-quote-right fa-3x" style="color:#b22222; opacity: 0.4; display: block; text-align: right;"></i>
+      </div>
+    </section>
+
+    <!-- REASONS I LOVE YOU / BIRTHDAY WISHES -->
+    <section style="background: #ffe8d4; border-radius: 100px 100px 0 0;">
+      <h2 class="section-title">50 <span>reasons</span> to celebrate you</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px;">
+        <div data-aos="fade-up" style="background: white; padding: 1.5rem; border-radius: 30px; box-shadow: 0 15px 20px rgba(0,0,0,0.1);"><i class="fas fa-smile" style="color:#b22222;"></i> Your smile lights up the house</div>
+        <div data-aos="fade-up" data-aos-delay="50" style="background: white; padding: 1.5rem; border-radius: 30px; box-shadow: 0 15px 20px rgba(0,0,0,0.1);"><i class="fas fa-hand-holding-heart"></i> The way you care for everyone</div>
+        <div data-aos="fade-up" data-aos-delay="100" style="background: white; padding: 1.5rem; border-radius: 30px; box-shadow: 0 15px 20px rgba(0,0,0,0.1);"><i class="fas fa-pray"></i> Your devotion during pujas</div>
+        <div data-aos="fade-up" data-aos-delay="150" style="background: white; padding: 1.5rem; border-radius: 30px; box-shadow: 0 15px 20px rgba(0,0,0,0.1);"><i class="fas fa-utensils"></i> Your amazing cooking (especially puran poli)</div>
+        <div data-aos="fade-up" data-aos-delay="200" style="background: white; padding: 1.5rem; border-radius: 30px; box-shadow: 0 15px 20px rgba(0,0,0,0.1);"><i class="fas fa-sari"></i> You in a saree = goddess</div>
+      </div>
+    </section>
+
+    <!-- BLESSINGS SECTION -->
+    <section>
+      <h2 class="section-title">Divine <span>blessings</span> for you</h2>
+      <div class="blessings">
+        <div class="blessing-item" data-aos="zoom-in"><i class="fas fa-om fa-3x"></i> <span>Long life</span></div>
+        <div class="blessing-item" data-aos="zoom-in" data-aos-delay="100"><i class="fas fa-feather-alt fa-3x"></i> <span>Happiness</span></div>
+        <div class="blessing-item" data-aos="zoom-in" data-aos-delay="200"><i class="fas fa-sun fa-3x"></i> <span>Prosperity</span></div>
+      </div>
+    </section>
+
+    <!-- TIMELINE OF LOVE (with small photos) -->
+    <section style="background: #fbe9e7;">
+      <h2 class="section-title">Our <span>love story</span></h2>
+      <div class="timeline">
+        <div class="timeline-item left" data-aos="fade-right">
+          <div class="timeline-content">
+            <img src="https://images.unsplash.com/photo-1596005561084-9e9f2a6b8b2a?w=100&h=100&fit=crop" alt="temple">
+            <h3>Met at temple</h3>
+            <p>Jan 2018 – You were lighting a diya, I lost my heart.</p>
+          </div>
+        </div>
+        <div class="timeline-item right" data-aos="fade-left">
+          <div class="timeline-content">
+            <img src="https://images.unsplash.com/photo-1583936417854-7d9887b5b2d2?w=100&h=100&fit=crop" alt="roka">
+            <h3>Roka ceremony</h3>
+            <p>March 2019 – Families blessed us with tilak and sweets.</p>
+          </div>
+        </div>
+        <div class="timeline-item left" data-aos="fade-right">
+          <div class="timeline-content">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b3ce5cc?w=100&h=100&fit=crop" alt="wedding">
+            <h3>Wedding - Saptapadi</h3>
+            <p>Dec 2019 – Seven vows, one life together.</p>
+          </div>
+        </div>
+        <div class="timeline-item right" data-aos="fade-left">
+          <div class="timeline-content">
+            <img src="https://images.unsplash.com/photo-1531845116688-6a5608e2854f?w=100&h=100&fit=crop" alt="karwachauth">
+            <h3>First Karva Chauth</h3>
+            <p>2020 – You fasted for me, I prayed for you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p style="font-size: 3.5rem; font-family: 'Great Vibes';">I love you, Anjali</p>
+      <p><i class="fas fa-heart" style="color: gold;"></i> From Aarav, your husband & best friend <i class="fas fa-heart" style="color: gold;"></i></p>
+      <p style="margin-top: 2rem;">— Every day with you is a celebration —</p>
+    </footer>
+  </div>
+
+  <button class="celebrate-btn" id="celebrateBtn"><i class="fas fa-glass-cheers"></i> Celebrate!</button>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <script>
+    (function() {
+      AOS.init({ duration: 1200, once: false, mirror: true });
+
+      // floating elements
+      const floating = document.getElementById('floatingBg');
+      const icons = ['fa-heart', 'fa-om', 'fa-star-of-life', 'fa-feather', 'fa-dharmachakra'];
+      for (let i=0; i<30; i++) {
+        let el = document.createElement('i');
+        el.className = `fas ${icons[Math.floor(Math.random()*icons.length)]}`;
+        el.style.left = Math.random()*100+'%';
+        el.style.fontSize = (Math.random()*25+15)+'px';
+        el.style.animationDuration = (Math.random()*15+10)+'s';
+        el.style.animationDelay = Math.random()*10+'s';
+        el.style.color = `rgba(198,40,40,${Math.random()*0.3})`;
+        floating.appendChild(el);
+      }
+
+      // confetti celebration
+      document.getElementById('celebrateBtn').addEventListener('click', function() {
+        confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+        confetti({ particleCount: 150, spread: 130, origin: { y: 0.5, x: 0.2 }, colors: ['#b22222', '#ffd700', '#ffffff'] });
+        confetti({ particleCount: 150, spread: 130, origin: { y: 0.5, x: 0.8 }, colors: ['#b22222', '#ffd700', '#228b22'] });
+        setTimeout(() => confetti({ particleCount: 300, spread: 120, origin: { y: 0.5 } }), 300);
+      });
+    })();
+  </script>
+  <!-- ensure AOS targets appear -->
+  <style>
+    .timeline-item { visibility: visible; }
+    [data-aos] { pointer-events: auto; }
+  </style>
+</body>
+</html>
